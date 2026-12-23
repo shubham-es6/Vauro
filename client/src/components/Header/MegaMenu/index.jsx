@@ -31,7 +31,7 @@ const MegaMenu = () => {
   const CurrentMenuComponent = currentMenu ? menuComponents[currentMenu] : null;
 
   return (
-    <>
+    <div ref={menuRef}>
       <nav className="relative z-50 mx-auto hidden max-w-7xl gap-10 bg-white px-3 py-2.5 sm:px-4 lg:flex">
         <MegaMenuItem
           currentMenu={currentMenu}
@@ -80,10 +80,8 @@ const MegaMenu = () => {
         />
       </nav>
 
-      <div ref={menuRef}>
-        {CurrentMenuComponent && <CurrentMenuComponent />}
-      </div>
-    </>
+      {CurrentMenuComponent && <CurrentMenuComponent />}
+    </div>
   );
 };
 

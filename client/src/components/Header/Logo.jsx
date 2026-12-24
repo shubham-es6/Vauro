@@ -1,7 +1,9 @@
+import { Link } from "react-router-dom";
+
 const Logo = () => {
   return (
-    <a
-      href="/"
+    <Link
+      to="/"
       className="flex items-center gap-1.5 min-w-32 text-indigo-700 transition-all hover:opacity-75"
     >
       {/* Logo (from hero-cons) */}
@@ -23,7 +25,7 @@ const Logo = () => {
       <span className="text-base font-bold uppercase tracking-tight text-slate-900">
         Vauro
       </span>
-    </a>
+    </Link>
   );
 };
 

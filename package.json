@@ -22,7 +22,8 @@
   },
   "imports": {
     "#config/*": "./server/config/*",
-    "#data/*": "./server/data/*"
+    "#data/*": "./server/data/*",
+    "#models/*": "./server/models/*"
   },
   "dependencies": {
     "dotenv": "^18.0.10",

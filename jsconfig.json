@@ -3,7 +3,8 @@
     "ignoreDeprecations": "6.0",
     "paths": {
       "#data/": ["./server/data/*"],
-      "#config/": ["./server/config/*"]
+      "#config/": ["./server/config/*"],
+      "#models/": ["./server/models/*"]
     }
   },
   "include": ["server/**/*"],

@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "ignoreDeprecations": "6.0",
+    "paths": {
+      "#data/": ["./server/data/*"],
+      "#config/": ["./server/config/*"]
+    }
+  },
+  "include": ["server/**/*"],
+  "exclude": ["node.modules", "**/node_modules/*"]
+}

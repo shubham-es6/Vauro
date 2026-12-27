@@ -1,7 +1,19 @@
+import { useState, useEffect } from "react";
+import axios from "axios";
+
 import ProductCard from "@components/productCard";
-import products from "@data/products";
 
 const HomeScreen = () => {
+  const [products, setProducts] = useState([]);
+
+  useEffect(() => {
+    const fetchProducts = async () => {
+      const { data } = await axios.get(`/api/v1/products`);
+      setProducts(data);
+    };
+    fetchProducts();
+  }, []);
+
   return (
     <section className="bg-white">
       <div className="mx-auto max-w-7xl px-3 py-10 sm:px-4">

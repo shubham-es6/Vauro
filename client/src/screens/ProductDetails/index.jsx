@@ -1,16 +1,24 @@
 import { useParams, Link } from "react-router-dom";
 import { ArrowTurnLeftUpIcon } from "@heroicons/react/24/outline";
 import ReactMarkdown from "react-markdown";
+import { useState, useEffect } from "react";
+import axios from "axios";
 
-import products from "@data/products";
 import Rating from "@components/productCard/Rating";
 import QuantitySelector from "./QuantitySelector";
 
 const ProductDetailsScreen = () => {
   const { id: productId } = useParams();
+  const [product, setProducts] = useState({});
 
-  const product = products.find((product) => product._id === productId);
-  console.log(product);
+  useEffect(() => {
+    const fetchProducts = async () => {
+      const { data } = await axios.get(`/api/v1/products/${productId}`);
+      setProducts(data);
+    };
+
+    fetchProducts();
+  }, [productId]);
 
   return (
     <div className="bg-white pb-16 pt-6 sm:pb-24">

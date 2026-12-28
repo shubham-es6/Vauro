@@ -1,6 +1,7 @@
 import express from "express";
 import dotenv from "dotenv";
 import morgan from "morgan";
+import colors from "colors";
 
 import products from "#data/products.data.js";
 import connectDB from "#config/db.config.js";
@@ -29,5 +30,7 @@ app.get("/api/v1/products/:id", (req, res) => {
 });
 
 app.listen(port, () => {
-  console.log(`Server running in ${process.env.NODE_ENV} mode on port ${port}`);
+  console.log(
+    `Server running in ${process.env.NODE_ENV} mode on port ${port}`.green.bold,
+  );
 });

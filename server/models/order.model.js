@@ -82,7 +82,7 @@ const orderSchema = mongoose.Schema(
   },
   {
     timestamps: true,
-    collection: orders,
+    collection: "orders",
   },
 );
 

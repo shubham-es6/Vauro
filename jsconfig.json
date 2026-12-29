@@ -4,7 +4,8 @@
     "paths": {
       "#data/": ["./server/data/*"],
       "#config/": ["./server/config/*"],
-      "#models/": ["./server/models/*"]
+      "#models/": ["./server/models/*"],
+      "#routes/": ["./server/routes/*"]
     }
   },
   "include": ["server/**/*"],

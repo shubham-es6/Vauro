@@ -3,8 +3,8 @@ import dotenv from "dotenv";
 import morgan from "morgan";
 import colors from "colors";
 
-import products from "#data/products.data.js";
 import connectDB from "#config/db.config.js";
+import productsRoutes from "#routes/product.route.js";
 
 dotenv.config();
 
@@ -20,14 +20,7 @@ app.get("/", (req, res) => {
   res.send("Api is running");
 });
 
-app.get("/api/v1/products", (req, res) => {
-  res.json(products);
-});
-
-app.get("/api/v1/products/:id", (req, res) => {
-  const product = products.find((prod) => prod._id === req.params.id);
-  res.json(product);
-});
+app.use("/api/v1/products", productsRoutes);
 
 app.listen(port, () => {
   console.log(

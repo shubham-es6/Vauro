@@ -26,7 +26,8 @@
     "#config/*": "./server/config/*",
     "#data/*": "./server/data/*",
     "#models/*": "./server/models/*",
-    "#routes/*": "./server/routes/*"
+    "#routes/*": "./server/routes/*",
+    "#middlewares/*": "./server/middlewares/*"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",

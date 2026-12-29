@@ -5,7 +5,8 @@
       "#data/": ["./server/data/*"],
       "#config/": ["./server/config/*"],
       "#models/": ["./server/models/*"],
-      "#routes/": ["./server/routes/*"]
+      "#routes/": ["./server/routes/*"],
+      "#middlewares/": ["./server/middlewares/*"]
     }
   },
   "include": ["server/**/*"],

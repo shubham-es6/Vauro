@@ -10,7 +10,15 @@ export const productApiSlice = apiSlice.injectEndpoints({
       keepUnusedDataFor: 5,
       providesTags: ["Products"],
     }),
+    getProductsDetails: builder.query({
+      query: (productId) => ({
+        url: `${PRODUCTS_URI}/${productId}`,
+      }),
+      keepUnusedDataFor: 5,
+      providesTags: ["Products"],
+    }),
   }),
 });
 
-export const { useGetProductsQuery } = productApiSlice;
+export const { useGetProductsQuery, useGetProductsDetailsQuery } =
+  productApiSlice;

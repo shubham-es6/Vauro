@@ -3,8 +3,8 @@
     "paths": {
       "@components/*": ["./src/components/*"],
       "@screens/*": ["./src/screens/*"],
-      "@data/*": ["./src/data/*"]
-
+      "@data/*": ["./src/data/*"],
+      "@slice/*": ["./src/slice/*"]
     }
   }
 }

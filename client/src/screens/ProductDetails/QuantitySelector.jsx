@@ -1,9 +1,6 @@
-import { useState } from "react";
 import { MinusIcon, PlusIcon } from "@heroicons/react/24/outline";
 
-const QuantitySelector = ({ countInStock }) => {
-  const [quantity, setQuantity] = useState(1);
-
+const QuantitySelector = ({ countInStock, quantity, setQuantity }) => {
   const handleDecrement = () => {
     setQuantity((currentQuantity) => Math.max(currentQuantity - 1, 1));
   };
@@ -30,7 +27,7 @@ const QuantitySelector = ({ countInStock }) => {
 
           <button
             onClick={handleIncrement}
-            className={` flex h-8 w-8 items-center justify-center rounded bg-slate-200 text-slate-600 hover:bg-slate-300 ${quantity >= countInStock ? 'cursor-not-allowed opacity-50' : 'cursor-pointer' } `}
+            className={` flex h-8 w-8 items-center justify-center rounded bg-slate-200 text-slate-600 hover:bg-slate-300 ${quantity >= countInStock ? "cursor-not-allowed opacity-50" : "cursor-pointer"} `}
           >
             <PlusIcon className="h-4 w-4 text-slate-900" />
           </button>

@@ -1,14 +1,20 @@
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link, useNavigate } from "react-router-dom";
 import { ArrowTurnLeftUpIcon } from "@heroicons/react/24/outline";
 import ReactMarkdown from "react-markdown";
+import { useState } from "react";
+
+import { useDispatch } from "react-redux";
 
 import Rating from "@components/productCard/Rating";
 import QuantitySelector from "./QuantitySelector";
 import { useGetProductsDetailsQuery } from "@slice/productSlice";
 import Loader from "@components/Loader";
 import Alert from "@components/Alert";
+import { addToCart } from "@slice/cartSlice";
 
 const ProductDetailsScreen = () => {
+  const [qty, setQty] = useState(1);
+
   const { id: productId } = useParams();
   const {
     data: product,
@@ -16,6 +22,14 @@ const ProductDetailsScreen = () => {
     isError,
     error,
   } = useGetProductsDetailsQuery(productId);
+
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+
+  const handleAddToCart = () => {
+    dispatch(addToCart({ ...product, qty }));
+    navigate("/cart");
+  };
 
   return (
     <div className="bg-white pb-16 pt-6 sm:pb-24">
@@ -75,11 +89,19 @@ const ProductDetailsScreen = () => {
 
               {/* Quantity Selector */}
 
-              <QuantitySelector countInStock={product.countInStock} />
+              <QuantitySelector
+                countInStock={product.countInStock}
+                quantity={qty}
+                setQuantity={setQty}
+              />
 
               {/* Add to cart button */}
 
-              <button className="foucs:outline-none focus:ring-2 mt-8 flex w-full items-center justify-center rounded-md border border-transparent bg-indigo-600 px-8 py-3 text-base font-medium text-white transition-all hover:bg-indigo-700 cursor-pointer">
+              <button
+                onClick={handleAddToCart}
+                disabled={product.countInStock === 0}
+                className="focus:outline-none focus:ring-2 mt-8 flex w-full items-center justify-center rounded-md border border-transparent bg-indigo-600 px-8 py-3 text-base font-medium text-white transition-all hover:bg-indigo-700 cursor-pointer"
+              >
                 Add to cart
               </button>
 

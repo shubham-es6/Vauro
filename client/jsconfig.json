@@ -4,7 +4,8 @@
       "@components/*": ["./src/components/*"],
       "@screens/*": ["./src/screens/*"],
       "@data/*": ["./src/data/*"],
-      "@slice/*": ["./src/slice/*"]
+      "@slice/*": ["./src/slice/*"],
+      "@utils/*": ["./src/utils/*"]
     }
   }
 }

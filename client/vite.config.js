@@ -20,6 +20,7 @@ export default defineConfig({
       "@screens": "/src/screens",
       "@data": "/src/data",
       "@slice": "/src/slice",
+      "@utils": "/src/utils",
     },
   },
 });

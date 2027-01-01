@@ -8,7 +8,6 @@ import { useSelector } from "react-redux";
 
 const DesktopMenu = () => {
   const { cartItems } = useSelector((state) => state.cart);
-  console.log(cartItems);
 
   return (
     <nav className="hidden items-center sm:flex sm:ml-6 sm:space-x-8 ">

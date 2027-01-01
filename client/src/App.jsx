@@ -6,6 +6,7 @@ import HomeScreen from "@screens/Home";
 import ErrorScreen from "@screens/Error";
 import ProductDetailsScreen from "@screens/ProductDetails";
 import store from "./store";
+import CartScreen from "@screens/Cart";
 
 const router = createBrowserRouter([
   {
@@ -20,6 +21,10 @@ const router = createBrowserRouter([
       {
         path: "/product/:id",
         element: <ProductDetailsScreen />,
+      },
+      {
+        path: "/cart",
+        element: <CartScreen />,
       },
     ],
   },

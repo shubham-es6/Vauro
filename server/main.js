@@ -6,6 +6,7 @@ import colors from "colors";
 import connectDB from "#config/db.config.js";
 import productsRoutes from "#routes/product.route.js";
 import { errorHandler } from "#middlewares/error.middleware.js";
+import userRoutes from "#routes/user.route.js";
 
 dotenv.config();
 
@@ -22,6 +23,7 @@ app.get("/", (req, res) => {
 });
 
 app.use("/api/v1/products", productsRoutes);
+app.use("/api/v1/users", userRoutes);
 
 app.use(errorHandler);
 
